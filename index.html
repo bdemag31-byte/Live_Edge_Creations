@@ -6,13 +6,12 @@
 <title>Live Edge Creations</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-/* Layout: full-width warm bands, narrow reading column, 2-col sections that stack on phones. */
 :root{
-  --bg:#f6efe4;        /* sanded maple */
-  --bg-2:#ece1d0;      /* darker band */
-  --fg:#2b2119;        /* walnut */
+  --bg:#f6efe4;
+  --bg-2:#ece1d0;
+  --fg:#2b2119;
   --muted:#6e5a48;
-  --accent:#1f5f63;    /* river epoxy teal */
+  --accent:#1f5f63;
   --accent-fg:#ffffff;
   --line:#d8c7b0;
   --card:#fffaf2;
@@ -24,32 +23,25 @@
     --bg:#1b1511;--bg-2:#241c16;--fg:#f0e6d8;--muted:#c2ad94;--accent:#5fb3b7;--accent-fg:#0f1a1b;--line:#3d2f25;--card:#261e18;color-scheme:dark
   }
 }
-:root[data-theme="dark"]{
-  --bg:#1b1511;--bg-2:#241c16;--fg:#f0e6d8;--muted:#c2ad94;--accent:#5fb3b7;--accent-fg:#0f1a1b;--line:#3d2f25;--card:#261e18;color-scheme:dark
-}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;margin:0}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1040px;margin:0 auto;padding-left:16px;padding-right:16px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;margin:0}
 h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}
 p{margin:0}
 a{color:var(--accent)}
 .eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .ph{color:var(--muted);font-style:italic}
-.ph::before{content:"[ "}.ph::after{content:" ]"}
 
-/* header */
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:9}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem;flex-wrap:wrap}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:9}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.8rem;padding-bottom:.8rem;flex-wrap:wrap}
 .brand{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--fg);text-decoration:none}
 .brand small{display:block;font-family:var(--body);font-weight:400;font-size:.75rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 nav{display:flex;gap:1.2rem;flex-wrap:wrap}
 nav a{color:var(--fg);text-decoration:none;font-weight:600;font-size:.95rem}
 nav a:hover,nav a:focus-visible{color:var(--accent)}
 
-/* hero */
-.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem);padding-bottom:3.5rem;background:linear-gradient(180deg,var(--bg-2),var(--bg))}
+.hero{padding-top:3.5rem;padding-bottom:3.5rem;background:linear-gradient(180deg,var(--bg-2),var(--bg))}
 .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center}
 .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:500}
 .hero h1 em{font-style:italic;color:var(--accent)}
@@ -58,24 +50,22 @@ nav a:hover,nav a:focus-visible{color:var(--accent)}
 .btn{display:inline-block;padding:.75rem 1.3rem;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-fg)}
 .btn.ghost{color:var(--accent)}
-.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .slab{aspect-ratio:4/3;max-width:100%;border-radius:6px;overflow:hidden;position:relative;background:#6b4a30}
 .slab img,.card .img img{width:100%;height:100%;display:block;object-fit:cover}
 .slab .cap{position:absolute;left:0;right:0;bottom:0;padding:.6rem .9rem;background:rgba(20,12,8,.72);color:#f6efe4;font-size:.85rem}
 
-/* sections */
-section{padding-block:3.5rem}
+section{padding-top:3.5rem;padding-bottom:3.5rem}
 section.alt{background:var(--bg-2)}
 .head{max-width:40rem;margin-bottom:2rem}
 .head p{margin-top:.6rem;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
-@media (max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .card .img{aspect-ratio:4/3;max-width:100%;overflow:hidden;background:#1a1411}
 .card .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
 .card h3{font-size:1.25rem}
-.card .price{margin-top:auto;padding-top:.6rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.card .price{margin-top:auto;padding-top:.6rem;font-weight:600;color:var(--accent)}
 .card .body p{color:var(--muted);font-size:.95rem}
+.badge{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--accent-fg);padding:.2rem .5rem;border-radius:3px}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
 .two > *{min-width:0}
@@ -84,17 +74,14 @@ section.alt{background:var(--bg-2)}
 .facts li{padding-left:1.2rem;position:relative}
 .facts li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;background:var(--accent);border-radius:1px}
 
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
 .step{border-top:3px solid var(--accent);padding-top:.9rem}
 .step h3{font-size:1.1rem;margin-bottom:.3rem}
-.step h3::before{counter-increment:s;content:counter(s) ". ";color:var(--accent)}
 .step p{color:var(--muted);font-size:.95rem}
 
-/* form */
 form{display:grid;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.4rem}
 label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem}
 input,select,textarea{font:inherit;padding:.6rem .7rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);width:100%}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .note{font-size:.9rem;color:var(--muted)}
 .contact-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem}
@@ -102,16 +89,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .toast{display:none;padding:.9rem 1rem;border-radius:4px;background:var(--accent);color:var(--accent-fg);font-weight:600}
 .toast.show{display:block}
 
-footer{border-top:1px solid var(--line);padding-block:1.8rem;color:var(--muted);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding-top:1.8rem;padding-bottom:1.8rem;color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
+@media (max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
   .hero .wrap,.two,.row2{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
 }
 @media (max-width:480px){.grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-1px)}}
 </style>
 </head>
 <body>
@@ -120,6 +107,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   <div class="wrap">
     <a class="brand" href="#top">Live Edge Creations<small>Colchester, Vermont</small></a>
     <nav>
+      <a href="#for-sale">Available now</a>
       <a href="#work">Work</a>
       <a href="#about">About Bruce</a>
       <a href="#process">How it works</a>
@@ -136,12 +124,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <p class="lede">Live-edge tables, boards, and wall art built by Bruce in his Colchester shop. Every slab is different, so every piece is too.</p>
       <div class="btns">
         <a class="btn primary" href="#contact">Ask about a piece</a>
-        <a class="btn ghost" href="#work">See the work</a>
+        <a class="btn ghost" href="#for-sale">See what's available</a>
       </div>
     </div>
     <div class="slab">
       <img src="river-console.jpg" alt="Walnut console table with a turquoise epoxy river and hairpin legs">
       <div class="cap">Walnut console with turquoise river</div>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABLE NOW: add one card per piece in stock. Copy a card, change the photo filename, title, description, and price. -->
+<section class="alt" id="for-sale">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Available now</p>
+      <h2>Ready to take home</h2>
+      <p>Finished pieces in the shop, ready for pickup or delivery in Vermont.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="img"><img src="triangle-table.jpg" alt="Triangular cherry side table on three hairpin legs" loading="lazy"></div>
+        <div class="body"><span class="badge">In stock</span><h3>Triangular cherry side table</h3><p>One of a kind. Photographed in the shop.</p><div class="price"><span class="ph">price</span></div></div>
+      </article>
+      <article class="card">
+        <div class="img"><img src="serving-board.jpg" alt="Maple serving board with rounded wooden handles" loading="lazy"></div>
+        <div class="body"><span class="badge">In stock</span><h3>Maple serving board</h3><p>Food-safe finish, ready to use.</p><div class="price"><span class="ph">price</span></div></div>
+      </article>
     </div>
   </div>
 </section>
@@ -179,8 +188,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <div class="body"><h3>Wine racks &amp; home accents</h3><p>Wine racks, trays, and gift pieces that show off the bark edge.</p><div class="price">$75 – $250</div></div>
       </article>
       <article class="card">
-        <div class="img"><img src="river-console.jpg" alt="Walnut console with turquoise epoxy river" loading="lazy"></div>
-        <div class="body"><h3>Wall art</h3><p>Slab and epoxy pieces made to hang: ocean pours, maps, and abstract rivers.</p><div class="price">$100 – $500 <span class="ph">photo needed</span></div></div>
+        <div class="img"><img src="ocean-board-dark.jpg" alt="Wall art: blue ocean epoxy pour on a dark wood base" loading="lazy"></div>
+        <div class="body"><h3>Ocean wall art</h3><p>Blue ocean epoxy pour on a dark wood base. Made to hang.</p><div class="price"><span class="ph">price</span></div></div>
+      </article>
+      <article class="card">
+        <div class="img"><img src="ocean-board-light.jpg" alt="Wall art: blue ocean epoxy pour with a sandy shoreline" loading="lazy"></div>
+        <div class="body"><h3>Shoreline wall art</h3><p>Blue ocean epoxy pour with a sandy edge. Made to hang.</p><div class="price"><span class="ph">price</span></div></div>
       </article>
       <article class="card">
         <div class="img"><img src="green-river-table.jpg" alt="Custom live-edge table" loading="lazy" style="filter:saturate(.6)"></div>
@@ -204,79 +217,3 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <li>Decades of woodworking, now full-time in the shop</li>
         <li>U.S. veteran</li>
         <li>Professional chef, so every board is food-safe and built to be used</li>
-        <li>Local wood whenever a tree comes down nearby</li>
-        <li>Delivery around Vermont; pickup in Colchester</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="process">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">How it works</p>
-      <h2>From slab to your house</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><h3>Say hello</h3><p>Use the form below or call. Tell Bruce what you have in mind, or ask what's ready to go now.</p></div>
-      <div class="step"><h3>Pick the wood</h3><p>Bruce sends photos of slabs that fit. You choose the one you like and the epoxy color.</p></div>
-      <div class="step"><h3>He builds it</h3><p>Small pieces take a week or two. Tables take a few weeks to a month, mostly cure time.</p></div>
-      <div class="step"><h3>Delivery or pickup</h3><p>Pick up in Colchester, or Bruce delivers anywhere in Vermont for a small fee.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="contact">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Get in touch</p>
-      <h2>Ask about a piece</h2>
-      <p style="margin-top:.8rem;color:var(--muted)">No cart, no checkout. Send a note, and Bruce will get back to you with what's available or a quote for something custom.</p>
-      <ul class="contact-list">
-        <li><strong>Phone</strong><span class="ph">Bruce's phone number</span></li>
-        <li><strong>Email</strong><span class="ph">Bruce's email address</span></li>
-        <li><strong>Shop</strong>Colchester, Vermont. Visits by appointment.</li>
-        <li><strong>Follow</strong><span class="ph">Instagram handle</span> · <span class="ph">Facebook page</span></li>
-      </ul>
-    </div>
-    <form id="quote-form">
-      <div class="row2">
-        <label>Your name<input id="f-name" name="name" required autocomplete="name"></label>
-        <label>Email or phone<input id="f-contact" name="contact" required></label>
-      </div>
-      <label>What are you interested in?
-        <select id="f-type" name="type">
-          <option>Charcuterie or serving board</option>
-          <option>Coffee table, end table, or bench</option>
-          <option>River or dining table</option>
-          <option>Wall art</option>
-          <option>Something custom</option>
-          <option>Not sure yet</option>
-        </select>
-      </label>
-      <label>Tell Bruce about it<textarea id="f-msg" name="message" rows="5" placeholder="Size, wood, color, where it's going, when you'd like it…"></textarea></label>
-      <button class="btn primary" type="submit" id="f-send">Send</button>
-      <p class="note">This form is a preview. Once the site is hosted, it will send straight to Bruce's email.</p>
-      <div class="toast" id="toast" role="status">Thanks! Bruce will be in touch soon.</div>
-    </form>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr"></span> Live Edge Creations · Colchester, Vermont</span>
-    <span>Handmade by Bruce</span>
-  </div>
-</footer>
-
-<script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-document.getElementById('quote-form').addEventListener('submit', function(e){
-  e.preventDefault();
-  document.getElementById('toast').classList.add('show');
-  this.reset();
-});
-</script>
-
-</body>
-</html>
